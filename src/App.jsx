@@ -49,12 +49,13 @@ const timeline = [
 
 export default function App() {
   return (
-    <main className="bg-[#faf8f4] text-[#2a2520] font-sans overflow-hidden">
+    <main className="bg-[#faf8f4] text-[#2a2520] font-sans scroll-smooth">
       <Nav />
       <Hero />
       <Skills />
       <Timeline />
       <Resume />
+      <Contact />
       <Footer />
     </main>
   );
@@ -63,11 +64,13 @@ export default function App() {
 function Nav() {
   return (
     <nav className="fixed top-0 left-0 w-full flex justify-between items-center px-6 py-4 z-50 bg-transparent">
-      <p className="font-serif text-lg">Anita Nguyen</p>
+      <p className="font-serif text-lg cursor-pointer hover:text-[#c85a38] transition">
+        <a href="#top">Anita Nguyen</a>
+      </p>
 
       <div className="flex items-center gap-4">
         <a
-          href="mailto:anitatnguyen@outlook.com"
+          href="#contact"
           className="px-4 py-2 rounded-full border border-[#c85a38] text-sm hover:bg-[#c85a38] hover:text-white transition"
         >
           Contact
@@ -79,19 +82,23 @@ function Nav() {
 
 function Hero() {
   return (
-    <section className="h-screen flex items-center justify-center px-6 relative overflow-hidden">
-      {/* soft solid color shapes */}
-      <div className="absolute top-[-120px] left-[-120px] w-[420px] h-[420px] bg-[#e8d5c4] rounded-full blur-3xl opacity-40" />
-      <div className="absolute bottom-[-120px] right-[-120px] w-[420px] h-[420px] bg-[#f0e5d8] rounded-full blur-3xl opacity-40" />
-      <div className="absolute top-1/2 right-1/4 w-[300px] h-[300px] bg-[#d4a574] rounded-full blur-3xl opacity-20" />
+    <section id="top" className="h-screen flex items-center justify-center px-6 relative pt-16">
+      {/* shape wrapper with overflow-hidden */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-[-120px] left-[-120px] w-[420px] h-[420px] bg-[#e8d5c4] rounded-full blur-3xl opacity-40" />
+        <div className="absolute bottom-[-120px] right-[-120px] w-[420px] h-[420px] bg-[#f0e5d8] rounded-full blur-3xl opacity-40" />
+        <div className="absolute top-1/2 right-1/4 w-[300px] h-[300px] bg-[#d4a574] rounded-full blur-3xl opacity-20" />
+      </div>
 
       <motion.div
+        whileHover={{ scale: 1.05 }}
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
         className="text-center max-w-3xl relative z-10"
       >
         <motion.div
+          whileHover={{ scale: 1.05 }}
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -135,6 +142,7 @@ function Skills() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {skills.map((skillGroup, groupIndex) => (
           <motion.div
+            whileHover={{ scale: 1.05 }}
             key={groupIndex}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -198,6 +206,7 @@ function Timeline() {
           
           return (
             <motion.div
+              whileHover={{ scale: 1.05 }}
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -280,7 +289,7 @@ function Resume() {
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
       >
-        <h2 className="text-2xl mb-6 font-serif">Resume</h2>
+        <h2 className="text-3xl mb-6 font-serif">Resume</h2>
 
         <p className="text-[#8b6f47] mb-8 max-w-md mx-auto">
           A one-page overview of my work, experience, and technical skills.
@@ -294,6 +303,58 @@ function Resume() {
           <Download size={18} />
           Download Resume
         </a>
+      </motion.div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="px-6 py-28 text-center relative">
+      {/* background glow */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#d4a574] rounded-full blur-3xl opacity-20" />
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+      >
+        <h2 className="text-3xl font-serif mb-4">Let’s connect</h2>
+
+        <p className="text-[#8b6f47] mb-8 max-w-md mx-auto">
+          If you’re building something interesting or just want to chat - feel free to reach out.
+        </p>
+
+        <div className="flex flex-col sm:flex-row justify-center gap-4">
+          {/* Email */}
+          <a
+            href="mailto:anitatnguyen@outlook.com"
+            className="px-6 py-3 rounded-full border border-[#c85a38] hover:bg-[#c85a38] hover:text-white transition"
+          >
+            Email me
+          </a>
+
+          {/* LinkedIn */}
+          <a
+            href="https://linkedin.com/in/anita-nguyen"
+            target="_blank"
+            className="px-6 py-3 rounded-full border border-[#c85a38] hover:bg-[#c85a38] hover:text-white transition"
+          >
+            LinkedIn
+          </a>
+
+          {/* GitHub */}
+          <a
+            href="https://github.com/ng0c"
+            target="_blank"
+            className="px-6 py-3 rounded-full border border-[#c85a38] hover:bg-[#c85a38] hover:text-white transition"
+          >
+            GitHub
+          </a>
+        </div>
       </motion.div>
     </section>
   );
