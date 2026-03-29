@@ -287,7 +287,7 @@ function Resume() {
         </p>
 
         <a
-          href="/resume.pdf"
+          href="/resume-anita-nguyen.pdf"
           download
           className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#c85a38] text-white hover:bg-[#a04528] transition shadow-md"
         >
